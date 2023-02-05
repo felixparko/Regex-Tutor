@@ -40,4 +40,4 @@ def explain_basic(pattern: str) -> str:
         hints.append("[] character class")
     if "(" in pattern and ")" in pattern:
         hints.append("() capturing group")
-    return "; ".join(hints) or "No basic hints"
+    hints.sort(); return "; ".join(hints) or "No basic hints"
