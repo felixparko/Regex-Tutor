@@ -41,3 +41,6 @@ def explain_basic(pattern: str) -> str:
     if "(" in pattern and ")" in pattern:
         hints.append("() capturing group")
     hints.sort(); return "; ".join(hints) or "No basic hints"
+
+def escape_literal(text: str) -> str:
+    return re.escape(text)
