@@ -1,1 +1,10 @@
+# caches
+__pycache__/
+*.pyc
+# venv
+.venv/
+.env
+# editors
+.vscode/
+.idea/
 AGENTS.md
