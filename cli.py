@@ -16,7 +16,7 @@ def main(argv=None):
 
     res = find_all(args.pattern, (sys.stdin.read() if args.text is None else args.text), flags)
     out = {"matches": res.matches, "explain": explain_basic(args.pattern)}
-    print(json.dumps(out, ensure_ascii=False))
+    print(json.dumps(out, ensure_ascii=False, sort_keys=True))
 
 if __name__ == "__main__":
     main()
