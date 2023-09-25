@@ -19,7 +19,10 @@ def compile_pattern(pattern: str, flags: int = 0) -> Pattern[str]:
 
 def find_all(pattern: str, text: str, flags: int = 0) -> MatchResult:
     rx = compile_pattern(pattern, flags)
-    return MatchResult(pattern=pattern, flags=flags, matches=rx.findall(text))
+        found = rx.findall(text)
+    if found and isinstance(found[0], tuple):
+        found = ["".join(t) for t in found]
+    return MatchResult(pattern=pattern, flags=flags, matches=found)
 
 
 def explain_basic(pattern: str) -> str:
